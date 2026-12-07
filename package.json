@@ -1,0 +1,20 @@
+{
+  "name": "unitfinder",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "setup": "pnpm install && cd apps/api && uv sync",
+    "dev": "concurrently -n api,web -c blue,magenta \"pnpm dev:api\" \"pnpm dev:web\"",
+    "dev:api": "cd apps/api && uv run python -m app.seed && uv run fastapi dev app/main.py --port 8000",
+    "dev:web": "pnpm --filter web dev",
+    "contract": "cd apps/api && uv run python -m app.export_openapi && cd ../.. && pnpm --filter web gen:api",
+    "test": "pnpm test:api && pnpm test:web",
+    "test:api": "cd apps/api && uv run pytest",
+    "test:web": "pnpm --filter web test",
+    "lint": "cd apps/api && uv run ruff check . && uv run ruff format --check . && cd ../.. && pnpm --filter web typecheck",
+    "build": "pnpm --filter web build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
