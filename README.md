@@ -31,8 +31,8 @@ FastAPI's OpenAPI schema is exported to `apps/api/openapi.json`, and the web app
 Needs Node 22+, pnpm and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-pnpm setup   # install JS and Python deps
-pnpm dev     # API on :8000 (seeded), web on :5173
+pnpm bootstrap   # install JS and Python deps
+pnpm dev         # API on :8000 (seeded), web on :5173
 ```
 
 API docs: http://localhost:8000/docs
